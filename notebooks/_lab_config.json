@@ -1,0 +1,233 @@
+{
+    "lab_information": {
+        "network": {
+            "gateway": "192.168.0.1",
+            "subnet_mask": "255.255.255.0",
+            "dns_servers": ["192.168.0.46", "192.168.0.1"],
+            "dns_search": ["lab.home.net", "beastmode.local.net"]
+        },
+        "time_servers": ["time-a-g.nist.gov", "time.windows.com", "time-e-g.nist.gov"],
+        "mail": {
+            "server": "smtp.gmail.com",
+            "port_tls": 587,
+            "port_ssl": 465,
+            "username": "jbspillman@gmail.com",
+            "password": "yrln wlon eebr jzek"
+        }
+    },
+    "lab_devices": {
+        "syslog": {
+            "hostname": "mint01.lab.home.net",
+            "address": "192.168.0.73",
+            "port": 55514,
+            "protocols": ["tcp", "udp"]
+        },
+        "domain_controller": {
+            "hostname": "winlab.lab.home.net",
+            "address": "192.168.0.46",
+            "domain": "lab.home.net",
+            "username": "LAB\\Administrator",
+            "password": "Netapp123"
+        },
+        "linux_dev": {
+            "hostname": "mint01.lab.home.net",
+            "address": "192.168.0.73",
+            "username": "spillman",
+            "password": "usmcr1"
+        }
+    },
+    "storage_devices": {
+        "onefs01": {
+            "use_case": "file_cluster",
+            "vendor": "Dell",
+            "os": "OneFS 9.10.0.0",
+            "mgmt": "onefs01-mgmt.lab.home.net",
+            "address": "192.168.0.25",
+            "username": "root",
+            "password": "usmcr1"
+        },
+        "iiq": {
+            "use_case": "file_tool",
+            "vendor": "Dell",
+            "os": "IIQ 6.2",
+            "mgmt": "iiq.lab.home.net",
+            "address": "192.168.0.48",
+            "username": "administrator",
+            "password": "Netapp123!"
+        },
+        "ontap01": {
+            "use_case": "file_cluster",
+            "vendor": "NetApp",
+            "os": "ONTAP 9.1.16P1",
+            "mgmt": "ontap01-mgmt.lab.home.net",
+            "address": "192.168.0.150",
+            "username": "admin",
+            "password": "Netapp123!"
+        },
+        "aiq": {
+            "use_case": "file_tool",
+            "vendor": "NetApp",
+            "os": "AIQUM 9.16",
+            "mgmt": "aiqum.lab.home.net",
+            "address": "192.168.0.47",
+            "username": "admin",
+            "password": "Netapp123!"
+        }
+    },
+    "active_directory_users_and_groups": [
+         {
+            "name": "lcl_storage_user",
+            "type": "local_user",
+            "purpose": "Local user created on the storage appliance.",
+            "password": "Labpass123!"
+        },
+        {
+            "name": "user_full",
+            "type": "domain_user",
+            "purpose": "To be used when testing full control on smb shares.",
+            "password": "Labpass123!"
+        },
+        {
+            "name": "user_modify",
+            "type": "domain_user",
+            "purpose": "To be used when testing modify access on smb shares.",
+            "password": "Labpass123!"
+        },
+        {
+            "name": "user_read",
+            "type": "domain_user",
+            "purpose": "To be used when testing read access on smb shares.",
+            "password": "Labpass123!"
+        },
+        {
+            "name": "api_full",
+            "type": "domain_user",
+            "purpose": "To be used when testing full control on smb shares.",
+            "password": "Labpass123!"
+        },
+        {
+            "name": "api_modify",
+            "type": "domain_user",
+            "purpose": "To be used when testing modify access on smb shares.",
+            "password": "Labpass123!"
+        },
+        {
+            "name": "api_read",
+            "type": "domain_user",
+            "purpose": "To be used when testing read access on smb shares.",
+            "password": "Labpass123!"
+        },
+        {
+            "name": "user_guest",
+            "type": "domain_user",
+            "purpose": "To be used when testing guest access on smb shares.",
+            "password": "Labpass123!"
+        },       
+        {
+            "name": "UGRP_Certify_FULL",
+            "type": "domain_group",
+            "members": ["user_full"],
+            "purpose": "ACL Testing on Shares."
+        },            
+        {
+            "name": "UGRP_Certify_MODIFY",
+            "type": "domain_group",
+            "members": ["user_modify"],
+            "purpose": "ACL Testing on Shares."
+        },
+        {
+            "name": "UGRP_Certify_READ",
+            "type": "domain_group",
+            "members": ["user_read"],
+            "purpose": "ACL Testing on Shares."
+        }
+    ],
+    "windows_share_details": [
+        {
+            "share_name": "smb_ABE_DISABLED",
+            "share_description": "Demonstrate Acess Based Enumeration by disabling it. Folders and Files that users do not have rights to can be viewed.",
+            "share_properties": {
+                "access_based_enumeration": false,
+                "allow_unencrypted_access": true,
+                "encryption": false
+            }
+        },
+        {
+            "share_name": "smb_ABE_ENABLED",
+            "share_description": "Demonstrate Acess Based Enumeration by enabling it. Folders and Files that users do not have rights will be hidden.",
+            "share_properties": {
+                "access_based_enumeration": true,
+                "allow_unencrypted_access": true,
+                "encryption": false
+            }
+        },
+        {
+            "share_name": "smb_NO_SIGNING_NO_ENCRYPTION_REQUIRED",
+            "share_description": "Allow SMB2 & SMB3 Clients with no requirement for signing or encryption.",
+            "share_properties": {
+                "access_based_enumeration": false,
+                "allow_unencrypted_access": true,
+                "encryption": false
+            }
+        },
+        {
+            "share_name": "smb_ONLY_SIGNING_REQUIRED",
+            "share_description": "Deny SMB2 Clients but Allow SMB3 Clients with no need for encryption (signing only).",
+            "share_properties": {
+                "access_based_enumeration": false,
+                "allow_unencrypted_access": false,
+                "encryption": false
+            }
+        },
+        {
+            "share_name": "smb_SIGNING_AND_ENCRYPTION_REQUIRED",
+            "share_description": "Allow SMB2 & SMB3 Clients but require encryption should DENY SMB2 Clients.",
+            "share_properties": {
+                "access_based_enumeration": false,
+                "allow_unencrypted_access": true,
+                "encryption": true
+            }
+        },
+        {
+            "share_name": "smb_SNAPSHOTS",
+            "share_description": "Allow SMB2 & SMB3 Clients to view snapshots.",
+            "share_properties": {
+                "access_based_enumeration": false,
+                "allow_unencrypted_access": true,
+                "encryption": false,
+                "show_snapshot": true
+            }
+        },
+        {
+            "share_name": "smb_PREVIOUS_VERSIONS",
+            "share_description": "Allow SMB2 & SMB3 Clients to view previous versions to restore.",
+            "share_properties": {
+                "access_based_enumeration": false,
+                "allow_unencrypted_access": true,
+                "encryption": false,
+                "show_snapshot": true,
+                "show_previous_versions": true
+            }
+        },
+        {
+            "share_name": "smb_OPLOCKS_ENABLED",
+            "share_description": "Allow SMB2 & SMB3 Clients to use Oportunistic Locks.",
+            "share_properties": {
+                "access_based_enumeration": false,
+                "allow_unencrypted_access": true,
+                "encryption": false,
+                "oplocks": true
+            }
+        }, 
+        {
+            "share_name": "smb_CONTINUOUS_AVAIL",
+            "share_description": "Allow SMB2 & SMB3 Clients to test continous availabilty.",
+            "share_properties": {
+                "access_based_enumeration": false,
+                "allow_unencrypted_access": true,
+                "encryption": false,
+                "continuously_available": true
+            }
+        }
+    ]
+}
