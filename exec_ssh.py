@@ -1,6 +1,6 @@
 import paramiko
 
-class ExecSSH:
+class SSHClient:
     def __init__(self, host, username, password=None, key_path=None, port=22):
         self.host = host
         self.username = username
