@@ -14,7 +14,7 @@ from typing import Optional, Dict, Any
 
 logger = logging.getLogger(__name__)
 
-class ExecAPI:
+class API_Connection_Manager:
     """
     Manages an API connection lifecycle — create, use, destroy.
 
